@@ -104,3 +104,70 @@ System.out.println("count:" + po.getValue("count", Integer.class));
 System.out.println("age:" + po.getValue(PersonPo.age));
 
 ```
+#### 2.3 insert <br/>
+  sql 语句
+```sql
+insert person(name, email, phone, age) values('tom', 'tom@xx.com','13500000000', 22)
+```
+ sqlbuild 编码
+```java
+Builder builder = BuilderFactory.create()
+		.insert(PersonPo.class, new Setter[]{
+				PersonPo.name.eq("tom"),
+				PersonPo.email.eq("tom@xx.com"),
+				PersonPo.phone.eq("13500000000"),
+				PersonPo.age.eq(22)
+		});
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+int num = dao.insert(result);
+System.out.println("插入条数：" + num);
+```
+#### 2.4 update <br/>
+  sql 语句
+```sql
+update person set phone = '13500000001', age = 23 where name = 'tom'
+```
+ sqlbuild 编码
+```java
+Builder builder = BuilderFactory.create()
+		.update(PersonPo.class)
+		.set(new Setter[]{
+				PersonPo.phone.eq("13500000001"),
+				PersonPo.age.eq(23)
+		})
+		.where(PersonPo.name.eq("tom"));
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+int num = dao.insert(result);
+System.out.println("更新条数：" + num);
+```
+#### 2.5 upsert for oracle（update 或 insert） <br/>
+  sql 语句
+```sql
+merge into person 
+using (select 'tom' name, 'tom2@xx.com' email, '13500000002' phone, 24 age from dual) incoming
+on (person.name = incoming.name) 
+when matched then 
+	update set person.email  = incoming.email, person.phone  = incoming.phone, person.age  = incoming.age 
+when not matched then 
+	insert (person.phone, person.name, person.age, person.email) values (incoming.phone, incoming.name, incoming.age, incoming.email)
+```
+ sqlbuild 编码
+```java
+Builder builder = BuilderFactory.create()
+		.upsertOracle(PersonPo.class, new Setter[]{
+				PersonPo.email.eq("tom2@xx.com"),
+				PersonPo.phone.eq("13500000002"),
+				PersonPo.age.eq(24)
+		}, new Filter[]{
+				PersonPo.name.eq("tom")
+		});
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+int num = dao.insert(result);
+System.out.println("更新或插入条数：" + num);
+```
