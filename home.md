@@ -10,7 +10,7 @@ create table person(
 ```
 #### 1.2 定义Po类（集成AbstractPo或实现Table接口）
 ```java
-public class PersonPo implements Table{
+public class PersonPo extends AbstractPo{
 
 	private static final String TABLE_NAME = "person";
 
@@ -98,15 +98,9 @@ PersonPo po = dao.queryForPo(result, new PersonPo());
 if(po.isEmpty()){
 	//处理空值，注意：不要判断null，因为传入 dao 的 new PersonPo() 不会为null
 }
-System.out.println("----------------直接取值------------------");
+System.out.println("----------------取值------------------");
 System.out.println("name:" + po.getValue(PersonPo.name));
 System.out.println("count:" + po.getValue("count", Integer.class));
 System.out.println("age:" + po.getValue(PersonPo.age));
 
-System.out.println("----------------遍历值------------------");
-Iterator<Map.Entry<Field<?>, Object>> it = po.iterator();
-while (it.hasNext()){
-	Map.Entry<Field<?>, Object> entry = it.next();
-	System.out.println(entry.getKey().getName() + ":" + entry.getValue());
-}
 ```
