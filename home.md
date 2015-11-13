@@ -1,5 +1,5 @@
 ## sqlbuld 例子
-1.1 定义表结构
+#### 1.1 定义表结构
 ```sql
 create table person(
     name        nvarchar(50),
@@ -8,7 +8,7 @@ create table person(
     age         int
 )
 ```
-1.2 定义Po类（集成AbstractPo或实现Table接口）
+#### 1.2 定义Po类（集成AbstractPo或实现Table接口）
 ```java
 public class PersonPo implements Table{
 
@@ -33,15 +33,15 @@ public class PersonPo implements Table{
 	}
 }
 ```
-2.1 select 查询<br/>
-2.1.1 sql 查询语句
+#### 2.1 select 条件 + order by 查询<br/>
+  sql 查询语句
 ```sql
 select * from person 
 where name = 'tom'
 and (age = '23' or email like 'tom@%')
 order by name desc, age asc
 ```
-2.1.1 sqlbuild 查询编码
+ sqlbuild 查询编码
 ```java
 Builder builder = BuilderFactory.create()
 		.select(PersonPo.all)
@@ -56,8 +56,9 @@ Builder builder = BuilderFactory.create()
 				PersonPo.age.asc()
 		);
 
-System.out.println(builder.build().getSql());
-PersonPo po = dao.queryForPo(builder.build(), new PersonPo());
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+PersonPo po = dao.queryForPo(result, new PersonPo());
 
 if(po.isEmpty()){
 	//处理空值，注意：不要判断null，因为传入 dao 的 new PersonPo() 不会为null
@@ -65,6 +66,42 @@ if(po.isEmpty()){
 System.out.println("----------------直接取值------------------");
 System.out.println("name:" + po.getValue(PersonPo.name));
 System.out.println("email:" + po.getValue(PersonPo.email));
+
+System.out.println("----------------遍历值------------------");
+Iterator<Map.Entry<Field<?>, Object>> it = po.iterator();
+while (it.hasNext()){
+	Map.Entry<Field<?>, Object> entry = it.next();
+	System.out.println(entry.getKey().getName() + ":" + entry.getValue());
+}
+```
+
+#### 2.2 select + group by 查询<br/>
+  sql 查询语句
+```sql
+select name, count(1) as count, max(age) as age
+from person
+groug by name
+```
+ sqlbuild 查询编码
+```java
+Builder builder = BuilderFactory.create()
+		.select(PersonPo.name)
+		.func("count(1)").as("count", Integer.class).comma()
+		.func("max").ls().args(PersonPo.age).rs().as(PersonPo.age)
+		.from(PersonPo.class)
+		.groupBy(PersonPo.name);
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+PersonPo po = dao.queryForPo(result, new PersonPo());
+
+if(po.isEmpty()){
+	//处理空值，注意：不要判断null，因为传入 dao 的 new PersonPo() 不会为null
+}
+System.out.println("----------------直接取值------------------");
+System.out.println("name:" + po.getValue(PersonPo.name));
+System.out.println("count:" + po.getValue("count", Integer.class));
+System.out.println("age:" + po.getValue(PersonPo.age));
 
 System.out.println("----------------遍历值------------------");
 Iterator<Map.Entry<Field<?>, Object>> it = po.iterator();
