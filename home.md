@@ -43,36 +43,33 @@ order by name desc, age asc
 ```
 2.1.1 sqlbuild 查询编码
 ```java
-		Builder builder = BuilderFactory.create()
-				.select(PersonPo.all)
-				.from(PersonPo.class)
-				.where(PersonPo.name.eq("tom"))
-				.and(BuilderFactory.createFilterBuilder()
-								.ls()
-								.add(PersonPo.age.eq(23)).or()
-								.add(PersonPo.email.llk("tom@"))
-								.rs()
-				)
-				.orderBy(
-						PersonPo.name.desc(),
-						PersonPo.age.asc()
-				);
+Builder builder = BuilderFactory.create()
+		.select(PersonPo.all)
+		.from(PersonPo.class)
+		.where(PersonPo.name.eq("tom"))
+		.and()
+		.ls(PersonPo.age.eq(23)).or(PersonPo.email.llk("tom@"))
+			.or(PersonPo.phone.ne("13500000000"))
+		.rs()
+		.orderBy(
+				PersonPo.name.desc(),
+				PersonPo.age.asc()
+		);
 
-		System.out.println(builder.build().getSql());
-		PersonPo po = dao.queryForPo(builder.build(), new PersonPo());
+System.out.println(builder.build().getSql());
+PersonPo po = dao.queryForPo(builder.build(), new PersonPo());
 
-		if(po.isEmpty()){
-			//处理空值，注意：不要判断null，因为传入 dao 的 new PersonPo() 不会为null
-		}
-		System.out.println("----------------直接取值------------------");
-		System.out.println("name:" + po.getValue(PersonPo.name));
-		System.out.println("email:" + po.getValue(PersonPo.email));
+if(po.isEmpty()){
+	//处理空值，注意：不要判断null，因为传入 dao 的 new PersonPo() 不会为null
+}
+System.out.println("----------------直接取值------------------");
+System.out.println("name:" + po.getValue(PersonPo.name));
+System.out.println("email:" + po.getValue(PersonPo.email));
 
-		System.out.println("----------------遍历值------------------");
-		Iterator<Map.Entry<Field<?>, Object>> it = po.iterator();
-		while (it.hasNext()){
-			Map.Entry<Field<?>, Object> entry = it.next();
-			System.out.println(entry.getKey().getName() + ":" + entry.getValue());
-		}
-
+System.out.println("----------------遍历值------------------");
+Iterator<Map.Entry<Field<?>, Object>> it = po.iterator();
+while (it.hasNext()){
+	Map.Entry<Field<?>, Object> entry = it.next();
+	System.out.println(entry.getKey().getName() + ":" + entry.getValue());
+}
 ```
