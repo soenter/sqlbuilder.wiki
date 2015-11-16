@@ -172,5 +172,5 @@ int num = dao.insert(result);
 System.out.println("更新或插入条数：" + num);
 ```
 #### 2.5 批量insert （待补）<br/>
-#### 2.6 批量量update （待补）<br/>
+#### 2.6 批量update （待补）<br/>
 #### 2.7 select + join （待补）<br/>
