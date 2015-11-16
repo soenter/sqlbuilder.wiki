@@ -171,6 +171,122 @@ System.out.println(result.getSql());
 int num = dao.insert(result);
 System.out.println("更新或插入条数：" + num);
 ```
-#### 2.5 批量insert （待补）<br/>
-#### 2.6 批量update （待补）<br/>
+#### 2.6 delete  <br/>
+  sql 语句
+```sql
+delete from person where name = 'tom'
+```
+ sqlbuild 编码
+```java
+Builder builder = BuilderFactory.create()
+		.delete().from(PersonPo.class).where(PersonPo.name.eq("tom"));
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+int num = dao.insert(result);
+System.out.println("删除条数：" + num);
+```
+#### 2.7 批量insert  <br/>
+  sql 语句
+```sql
+insert person(name, email, phone, age) values(?, ?, ?, ?);
+-- params: [["tom1", "tom1@xx.com", "15000000001", 22],["tom2", "tom2@xx.com", "15000000002", 22],...]
+```
+ sqlbuild 编码
+```java
+Builder builder = BuilderFactory.create()
+		.insert(PersonPo.class, new Setter<?>[]{
+				PersonPo.name.epv(),// setter 值为空
+				PersonPo.email.epv(),
+				PersonPo.phone.epv(),
+				PersonPo.age.epv()
+		});
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+
+final List<PersonPo> params = new ArrayList<PersonPo>(3);
+
+PersonPo po1 = new PersonPo();
+po1.setValue(PersonPo.name, "tom1");
+po1.setValue(PersonPo.email, "tom1@xx.com");
+po1.setValue(PersonPo.phone, "15000000001");
+po1.setValue(PersonPo.age, 22);
+params.add(po1);
+PersonPo po2 = new PersonPo();
+po2.setValue(PersonPo.name, "tom2");
+po2.setValue(PersonPo.email, "tom2@xx.com");
+po2.setValue(PersonPo.phone, "15000000002");
+po2.setValue(PersonPo.age, 22);
+params.add(po2);
+
+
+System.out.println("----------------方式1------------------");
+int[] nums = dao.batchUpdate(result, params);
+System.out.println("批量返回值：" + Arrays.toString(nums));
+
+System.out.println("----------------方式2------------------");
+nums = dao.batchUpdate(result, new BatchPoGetter() {
+	public PersonPo getPo (int index) {
+		return params.get(index);
+	}
+
+	public int getBatchSize () {
+		return params.size();
+	}
+});
+System.out.println("批量返回值：" + Arrays.toString(nums));
+```
+#### 2.8 批量update  <br/>
+  sql 语句
+```sql
+update person set email = ?, phone = ?, age = ? where name = ?;
+-- params: [["tom1@xx.com", "15000000001", 22, "tom1"],["tom2@xx.com", "15000000002", 22, "tom2"],...]
+```
+ sqlbuild 编码
+```java
+Builder builder = BuilderFactory.create()
+		.update(PersonPo.class)
+		.set(new Setter<?>[]{
+				PersonPo.email.epv(),
+				PersonPo.phone.epv(),
+				PersonPo.age.epv()
+		})
+		.where(PersonPo.name.epv());// filter 值为空
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+
+final List<PersonPo> params = new ArrayList<PersonPo>(3);
+
+PersonPo po1 = new PersonPo();
+po1.setValue(PersonPo.name, "tom1");
+po1.setValue(PersonPo.email, "tom1@xx.com");
+po1.setValue(PersonPo.phone, "15000000001");
+po1.setValue(PersonPo.age, 22);
+params.add(po1);
+PersonPo po2 = new PersonPo();
+po2.setValue(PersonPo.name, "tom2");
+po2.setValue(PersonPo.email, "tom2@xx.com");
+po2.setValue(PersonPo.phone, "15000000002");
+po2.setValue(PersonPo.age, 22);
+params.add(po2);
+
+
+System.out.println("----------------方式1------------------");
+int[] nums = dao.batchUpdate(result, params);
+System.out.println("批量返回值：" + Arrays.toString(nums));
+
+System.out.println("----------------方式2------------------");
+nums = dao.batchUpdate(result, new BatchPoGetter() {
+	public PersonPo getPo (int index) {
+		return params.get(index);
+	}
+
+	public int getBatchSize () {
+		return params.size();
+	}
+});
+System.out.println("批量返回值：" + Arrays.toString(nums));
+```
 #### 2.7 select + join （待补）<br/>
