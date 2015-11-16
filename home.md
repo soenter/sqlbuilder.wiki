@@ -38,7 +38,7 @@ public class PersonPo extends AbstractPo{
 ```sql
 select * from person 
 where name = 'tom'
-and (age = '23' or email like 'tom@%')
+and (age = '23' or email like 'tom@%' or phone <> '13500000000')
 order by name desc, age asc
 ```
  sqlbuild 查询编码
