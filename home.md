@@ -289,4 +289,4 @@ nums = dao.batchUpdate(result, new BatchPoGetter() {
 });
 System.out.println("批量返回值：" + Arrays.toString(nums));
 ```
-#### 2.7 select + join （待补）<br/>
+#### 2.x select + join （待补）<br/>
