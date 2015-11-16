@@ -8,7 +8,7 @@ create table person(
     age         int
 )
 ```
-#### 1.2 定义Po类（集成AbstractPo或实现Table接口）
+#### 1.2 定义Po类（继承AbstractPo或实现Table接口）
 ```java
 public class PersonPo extends AbstractPo{
 
