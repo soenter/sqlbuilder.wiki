@@ -188,7 +188,7 @@ Builder builder = BuilderFactory.create()
 
 BuildResult result = builder.build();
 System.out.println(result.getSql());
-int num = dao.insert(result);
+int num = dao.delete(result);
 System.out.println("删除条数：" + num);
 ```
 #### 2.7 批量insert  <br/>
