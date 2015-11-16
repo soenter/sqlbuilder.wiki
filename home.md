@@ -38,7 +38,7 @@ public class PersonPo extends AbstractPo{
 ```sql
 select * from person 
 where name = 'tom'
-and (age = '23' or email like 'tom@%' or phone <> '13500000000')
+and (age = '23' or email like 'tom@%' or phone <> '13500000000') and rownum <= 1
 order by name desc, age asc
 ```
  sqlbuild 查询编码
@@ -51,6 +51,7 @@ Builder builder = BuilderFactory.create()
 		.ls(PersonPo.age.eq(23)).or(PersonPo.email.llk("tom@"))
 			.or(PersonPo.phone.ne("13500000000"))
 		.rs()
+		.and().rownum(1)//"rownum <= 1" 只取一条
 		.orderBy(
 				PersonPo.name.desc(),
 				PersonPo.age.asc()
@@ -93,16 +94,20 @@ Builder builder = BuilderFactory.create()
 
 BuildResult result = builder.build();
 System.out.println(result.getSql());
-PersonPo po = dao.queryForPo(result, new PersonPo());
+List<PersonPo> pos = dao.queryForPoList(result, PersonPo.class);
 
-if(po.isEmpty()){
-	//处理空值，注意：不要判断null，因为传入 dao 的 new PersonPo() 不会为null
+
+if(pos == null || pos.size() == 0){
+	//处理空值，注意：可以判断 null，因为传入的是 PersonPo.class
+	System.out.println("没有查询到结果");
+	return;
 }
-System.out.println("----------------取值------------------");
-System.out.println("name:" + po.getValue(PersonPo.name));
-System.out.println("count:" + po.getValue("count", Integer.class));
-System.out.println("age:" + po.getValue(PersonPo.age));
-
+for(PersonPo po: pos){
+	System.out.println("----------------取值------------------");
+	System.out.println("name:" + po.getValue(PersonPo.name));
+	System.out.println("count:" + po.getValue("count", Integer.class));
+	System.out.println("age:" + po.getValue(PersonPo.age));
+}
 ```
 #### 2.3 insert <br/>
   sql 语句
