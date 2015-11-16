@@ -2,7 +2,7 @@
 #### 1.1 定义表结构
 ```sql
 create table person(
-    name        nvarchar(50),
+    name        varchar(50),
     email       varchar(100),
     phone       varchar(20),
     age         int
@@ -85,7 +85,7 @@ groug by name
  sqlbuild 查询编码
 ```java
 Builder builder = BuilderFactory.create()
-		.select(PersonPo.name)
+		.select(PersonPo.name).comma()
 		.func("count(1)").as("count", Integer.class).comma()
 		.func("max").ls().args(PersonPo.age).rs().as(PersonPo.age)
 		.from(PersonPo.class)
