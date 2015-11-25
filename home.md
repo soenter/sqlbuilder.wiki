@@ -146,7 +146,7 @@ Builder builder = BuilderFactory.create()
 
 BuildResult result = builder.build();
 System.out.println(result.getSql());
-int num = dao.insert(result);
+int num = dao.update(result);
 System.out.println("更新条数：" + num);
 ```
 #### 2.5 upsert for oracle（update 或 insert） <br/>
@@ -173,7 +173,7 @@ Builder builder = BuilderFactory.create()
 
 BuildResult result = builder.build();
 System.out.println(result.getSql());
-int num = dao.insert(result);
+int num = dao.update(result);
 System.out.println("更新或插入条数：" + num);
 ```
 #### 2.6 delete  <br/>
