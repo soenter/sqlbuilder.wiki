@@ -129,6 +129,22 @@ System.out.println(result.getSql());
 int num = dao.insert(result);
 System.out.println("插入条数：" + num);
 ```
+#### 2.3.1 insert by po <br/>
+  sql 语句
+```sql
+insert person(name, email, phone, age) values('tom3', 'tom3@xx.com','13500000003', 22)
+```
+ sqlbuild 编码
+```java
+PersonPo po = new PersonPo();
+po.setValue(PersonPo.name, "tom3");
+po.setValue(PersonPo.email, "tom3@xx.com");
+po.setValue(PersonPo.phone, "15000000003");
+po.setValue(PersonPo.age, 22);
+
+int num = dao.insert(po);
+System.out.println("插入条数：" + num);
+```
 #### 2.4 update <br/>
   sql 语句
 ```sql
