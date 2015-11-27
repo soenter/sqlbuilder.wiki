@@ -315,5 +315,5 @@ System.out.println("批量返回值：" + Arrays.toString(nums));
 
 ## 代码生成工具
 使用前必须开启“宏”功能，WPS默认不启用宏，要启用宏必须安装vba
-[vba下载地址](http://pan.baidu.com/s/1o68cy6I)，提取密码：gb6n
-[代码生成下载地址](http://172.28.250.84/abacus/sqlbuild/blob/v0.2.0/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90-v0.2.xls)
+* [vba下载地址](http://pan.baidu.com/s/1o68cy6I)，提取密码：gb6n
+* [代码生成下载地址](http://172.28.250.84/abacus/sqlbuild/raw/v0.2.0/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90-v0.2.xls)
