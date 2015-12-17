@@ -310,6 +310,39 @@ nums = dao.batchUpdate(result, new BatchPoGetter() {
 });
 System.out.println("批量返回值：" + Arrays.toString(nums));
 ```
+#### 2.9 is null or is not null  <br/>
+  sql 语句
+```sql
+select name, age
+from person
+where name is not null and email is not null
+groug by name
+```
+ sqlbuild 编码
+```java
+Builder builder = BSQL
+		.select(PersonPo.name, PersonPo.age)
+		.from(PersonPo.class)
+		.where(PersonPo.name.isNotNull())
+		.and(PersonPo.email.isNull());
+
+BuildResult result = builder.build();
+System.out.println(result.getSql());
+List<PersonPo> pos = dao.queryForPoList(result, PersonPo.class);
+
+
+if(pos == null || pos.size() == 0){
+	//处理空值，注意：可以判断 null，因为传入的是 PersonPo.class
+	System.out.println("没有查询到结果");
+	return;
+}
+for(PersonPo po: pos){
+	System.out.println("----------------取值------------------");
+	System.out.println("name:" + po.getValue(PersonPo.name));
+	System.out.println("count:" + po.getValue("count", Integer.class));
+	System.out.println("age:" + po.getValue(PersonPo.age));
+}
+```
 #### 2.x select + join （待补）<br/>
 #### 2.x 分页 （待补）<br/>
 
