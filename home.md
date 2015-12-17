@@ -315,7 +315,7 @@ System.out.println("批量返回值：" + Arrays.toString(nums));
 ```sql
 select name, age
 from person
-where name is not null and email is not null
+where name is not null and email is null
 groug by name
 ```
  sqlbuild 编码
