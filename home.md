@@ -51,7 +51,7 @@ Builder builder = BuilderFactory.create()
 		.from(PersonPo.class)
 		.where(PersonPo.name.eq("tom"))
 		.and()
-		.ls(PersonPo.age.eq(23)).or(PersonPo.email.llk("tom@"))
+	.ls(PersonPo.age.eq(23)).or(PersonPo.email.llk("tom@"))
 			.or(PersonPo.phone.ne("13500000000"))
 		.rs()
 		.and().rownum(1)//"rownum <= 1" 只取一条
@@ -59,7 +59,6 @@ Builder builder = BuilderFactory.create()
 				PersonPo.name.desc(),
 				PersonPo.age.asc()
 		);
-
 BuildResult result = builder.build();
 System.out.println(result.getSql());
 PersonPo po = dao.queryForPo(result, new PersonPo());
