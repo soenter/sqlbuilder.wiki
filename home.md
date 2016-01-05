@@ -346,7 +346,7 @@ for(PersonPo po: pos){
 #### 2.10 select field join field  <br/>
   sql 语句
 ```sql
-select name || '_' || email, age + age as age1, age + age as age2
+select name || '_' || email, age + age as age, age + age as age1
 from person
 ```
  sqlbuild 编码
